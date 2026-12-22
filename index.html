@@ -191,6 +191,8 @@ nav a:hover{background:var(--sky)}
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px)}
 .vm{display:grid;gap:16px}.vm div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .vm h3{color:var(--brand)}
+.ml{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}.ml li{padding-left:0}.ml b{color:var(--acc);margin-right:6px}ul.ml li{position:relative;padding-left:18px}ul.ml li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.lp{margin:0 0 6px;color:var(--mute);font-size:15px}
 .hod{display:flex;gap:18px;align-items:flex-start;margin-top:26px;padding:22px;border-radius:16px;background:var(--deep);color:#fff}
 .hod .av{flex:none;width:72px;height:72px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:24px;font-weight:800}
 .hod p{color:#d7e6f1;margin-bottom:.6em}
@@ -199,7 +201,7 @@ nav a:hover{background:var(--sky)}
 <section id="about" class="band">
  <div class="in about">
   <div>
-   <h2>Hands on machines, eyes on industry</h2>
+   <h2>Skilled, self-motivated, socially committed</h2>
    <p class="lead">The department trains diploma engineers in manufacturing, thermal and fluid systems, machine design and automobile technology. Classroom theory is matched with workshop practice, industrial training and regular sessions by experts and alumni, run through the Mechanical Association and the ISTE Students' Chapter.</p>
    <div class="hod">
     <div class="av" aria-hidden="true">SP</div>
@@ -209,12 +211,21 @@ nav a:hover{background:var(--sky)}
      <p><b>Subair P.</b> · Head of the Department, M.Tech (Manufacturing Engineering)</p>
     </div>
    </div>
-   <p class="note" style="margin-top:10px">Message, vision and mission are drafts for the HOD to edit.</p>
+   
   </div>
   <div class="vm">
-   <div><h3>Vision</h3><p>To be a centre of excellence in mechanical engineering education that shapes skilled, ethical and employable technicians for Kerala and beyond.</p></div>
-   <div><h3>Mission</h3><p>Deliver the SBTE curriculum through practice-led teaching; build lasting partnerships with industry; develop each student's character, communication and leadership; keep alumni involved in mentoring the next batch.</p></div>
-   <div><h3>Programme outcomes</h3><p>Apply engineering basics to machines and processes, work safely in workshops and plants, read and make drawings with CAD, and grow through lifelong learning.</p></div>
+   <div><h3>Vision</h3><p>To be a centre of excellence in moulding skilled, self-motivated and socially committed mechanical engineers.</p></div>
+   <div><h3>Mission</h3><ol class="ml">
+    <li><b>M1</b> Provide the best infrastructural facilities and instructional methods in compliance with quality education.</li>
+    <li><b>M2</b> Impart employability skills and entrepreneurial spirit.</li>
+    <li><b>M3</b> Promote managerial traits and team spirit by engaging in social activities.</li></ol></div>
+   <div><h3>Programme Educational Objectives (PEOs)</h3><p class="lp">Our graduates will be able to:</p><ul class="ml">
+    <li>Acquire the interpretation and execution potential of shop floor drawing for all production centres in the mechanical engineering field.</li>
+    <li>Gain the concept and process of entrepreneurship for the development of individuals and the nation.</li>
+    <li>Exhibit multidisciplinary skills like teamwork, leadership and professional competence.</li></ul></div>
+   <div><h3>Programme Specific Outcomes (PSOs)</h3><p class="lp">At the end of this programme, students will be able to:</p><ul class="ml">
+    <li>Acquire quality control techniques and operational parameters.</li>
+    <li>Manage maintenance systems in mechanical and allied disciplines.</li></ul></div>
   </div>
  </div>
 </section>
