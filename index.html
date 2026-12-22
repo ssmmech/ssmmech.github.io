@@ -586,5 +586,29 @@ n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('op
  a.addEventListener('timeupdate',()=>{if(a.duration){pr.style.width=(a.currentTime/a.duration*100)+'%';tm.textContent=f(a.duration-a.currentTime)}});}}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* Auto-update: when the page (or the home-screen app) opens or comes back to the screen,
+   compare it with the live copy on the server and reload if the site has changed. */
+(function(){
+ var busy=false;
+ function hash(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+ async function check(){
+  if(busy||!navigator.onLine)return;busy=true;
+  try{
+   var base=location.pathname;
+   var fresh=await fetch(base+'?check='+Date.now(),{cache:'no-store'});if(!fresh.ok)return;
+   var ft=await fresh.text(),fh=hash(ft);
+   var shown=new URLSearchParams(location.search).get('v');
+   if(shown===fh)return;
+   var cur=await fetch(location.href,{cache:'force-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''});
+   if(cur&&hash(cur)===fh)return;
+   location.replace(base+'?v='+fh+location.hash);
+  }catch(e){}finally{busy=false}
+ }
+ addEventListener('load',function(){setTimeout(check,1500)});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+ addEventListener('pageshow',function(e){if(e.persisted)check()});
+})();
+</script>
 </body>
 </html>
