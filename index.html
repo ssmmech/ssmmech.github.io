@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mechanical Engineering Department</title>
-<meta name="claude:search" content="A complete website for the Department of Mechanical Engineering of a polytechnic college: an illustrated hero with turning gears, news, the diploma programme, faculty, a filterable activity timeline, labs, industry partners, alumni and contact, plus separate Google sign-in portals for staff, students and alumni. Bright SSM blue and cyan with a coral accent, rounded cards and floating figures, like a college department homepage or prospectus site.">
+<meta name="claude:search" content="A complete website for the Department of Mechanical Engineering of a polytechnic college: an illustrated hero with turning gears, news, the diploma programme, faculty, a filterable activity timeline, labs, industry partners, alumni and contact, plus separate Google sign-in portals for staff, students and alumni. A message from the head of department can be heard in his own voice. Bright SSM blue and cyan with a coral accent, rounded cards and floating figures, like a college department homepage or prospectus site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -212,6 +212,8 @@ nav a:hover{background:var(--sky)}
      <p>In our workshops you will learn by doing. Through industrial training at Indus Motors, industrial visits and an alumni network reaching back to 1965, you will see how industry really works. In the Mechanical Association and the ISTE Students' Chapter you will learn to lead, to work as a team and to serve society.</p>
      <p>A diploma opens the door; your attitude decides how far you go. Dream big, stay disciplined and never stop learning. My colleagues and I are with you at every step."</p>
      <p><b>Subair P.</b> · Head of the Department, M.Tech (Manufacturing Engineering)</p>
+     <div class="lis"><button type="button" id="hodPlay" class="btn p" aria-controls="hodAudio"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="hodIco" d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Listen to the HOD</span></button><span class="lisbar" aria-hidden="true"><i id="hodProg"></i></span><span id="hodTime" class="listime">0:57</span>
+     <audio id="hodAudio" src="audio/hod-message.mp3" preload="none"></audio></div>
     </div>
    </div>
    
@@ -452,6 +454,7 @@ nav a{border-radius:999px}nav a:hover{background:var(--sky);color:var(--brand)}
 #contact{background:radial-gradient(700px 380px at 15% 0%,#13a4dc55,transparent 70%),linear-gradient(150deg,#0a5a8c,#052f4d);border-radius:clamp(28px,5vw,64px) clamp(28px,5vw,64px) 0 0}
 .ct div{border-radius:20px;background:rgba(255,255,255,.08)}.ct h3{color:#ffb39f}
 footer{background:#031e31}
+.lis{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}.lis .btn{gap:10px}.lisbar{flex:1 1 120px;height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}.lisbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc3f2,#ff8a66)}.listime{font-size:14px;color:#cfe3f1;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.brand small{display:none}.bar{gap:8px}.lg{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.btn:hover,.fac article:hover,.labs div:hover,.tl li:hover,.sem:hover{transform:none}}
 </style>
@@ -537,6 +540,14 @@ $('portals').innerHTML=portals.map(p=>{const main=p.links.find(l=>ok(l[2]));
 const m=$('menu'),n=$('nav');m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
 n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded','false')}});
 }
+
+{const a=document.getElementById('hodAudio'),b=document.getElementById('hodPlay');if(a&&b){const ico=document.getElementById('hodIco'),pr=document.getElementById('hodProg'),tm=document.getElementById('hodTime'),lab=b.querySelector('span');
+ const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ b.addEventListener('click',async()=>{if(a.paused){try{await a.play()}catch{lab.textContent='Tap again to play'}}else a.pause()});
+ a.addEventListener('play',()=>{ico.setAttribute('d','M7 5h4v14H7zM13 5h4v14h-4z');lab.textContent='Pause'});
+ a.addEventListener('pause',()=>{ico.setAttribute('d','M8 5v14l11-7z');lab.textContent=a.ended||a.currentTime===0?'Listen to the HOD':'Resume'});
+ a.addEventListener('ended',()=>{lab.textContent='Listen again';pr.style.width='0'});
+ a.addEventListener('timeupdate',()=>{if(a.duration){pr.style.width=(a.currentTime/a.duration*100)+'%';tm.textContent=f(a.duration-a.currentTime)}});}}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
