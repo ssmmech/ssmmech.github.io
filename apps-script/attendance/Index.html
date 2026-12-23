@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSM Mech Attendance</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7fb;--card:#fff;--ink:#0d1b2a;--mute:#5a6b7d;--line:#d9e6f0;--blue:#0a5a8c;--deep:#052f4d;--cyan:#13a4dc;--acc:#ff5a36;--red:#d92d20;--ok:#16824a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+header{background:linear-gradient(150deg,#0a5a8c,#052f4d);color:#fff;padding:18px 16px 54px;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:24px;font-stretch:115%;font-weight:850}
+header p{margin:4px 0 0;color:#cfe3f1;font-size:14px}
+.tabs{display:flex;gap:6px;margin:14px 0 0;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;width:max-content}
+.tabs button{border:0;background:none;color:#e5f1f8;padding:8px 16px;border-radius:999px;font-weight:700;min-height:40px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--deep)}
+main{max-width:760px;margin:-38px auto 0;padding:0 12px 120px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 10px 30px -18px rgba(5,47,77,.4);margin-bottom:12px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;min-width:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+select,input[type=date],input[type=text]{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:16px}
+.stat{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pill{border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.pill.p{background:#e3f5ea;color:var(--ok)}.pill.a{background:#fde7e4;color:var(--red)}
+.link{border:0;background:none;color:var(--blue);font-weight:700;padding:8px 4px;min-height:40px}
+.list{display:grid;gap:8px}
+.st{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;min-height:58px;transition:background .12s,border-color .12s}
+.st .no{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--mute)}
+.st .nm{flex:1;font-weight:650}.st .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.st .tag{font-weight:900;font-size:15px;width:30px;text-align:center;color:var(--ok)}
+.st.ab{background:#fff1ef;border-color:#f5b5ab}.st.ab .no{background:var(--red);color:#fff}.st.ab .tag{color:var(--red)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(12px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:rgba(242,247,251,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:800;font-size:17px;box-shadow:0 10px 22px -10px #ff5a36aa}
+.btn.sec{background:#fff;color:var(--deep);border:1.5px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.5}
+.msg{padding:12px 14px;border-radius:12px;margin-bottom:12px;font-weight:600}
+.msg.ok{background:#e3f5ea;color:var(--ok)}.msg.err{background:#fde7e4;color:var(--red)}.msg.info{background:#e6f3fb;color:var(--blue)}
+.ab-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.ab-row:first-child{border-top:0}
+.ab-row .nm{flex:1 1 160px;font-weight:650}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:#25d366;color:#fff;font-weight:800;text-decoration:none}
+.wa.off{background:#c9d3dc;pointer-events:none}
+.sms{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);color:var(--deep);font-weight:700;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--mute)}
+td.low{color:var(--red);font-weight:800}
+.scroll{overflow-x:auto}
+.hide{display:none!important}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Attendance</h1>
+ <p id="who">Department of Mechanical Engineering · SSM Polytechnic College, Tirur</p>
+ <div class="tabs" role="tablist"><button id="tMark" aria-pressed="true">Mark</button><button id="tRep" aria-pressed="false">Report</button></div>
+</header>
+<main>
+ <div id="msg"></div>
+
+ <section id="pMark">
+  <div class="card">
+   <p class="lbl">Class</p><div class="chips" id="cls"></div>
+   <div class="grid2">
+    <label><p class="lbl">Date</p><input type="date" id="date"></label>
+    <label><p class="lbl">Subject</p><select id="subj"></select></label>
+   </div>
+   <input type="text" id="subjOther" class="hide" placeholder="Type the subject name" style="margin-top:10px">
+   <p class="lbl" style="margin-top:12px">Period</p><div class="chips" id="per"></div>
+  </div>
+  <div class="card">
+   <div class="stat"><div><span class="pill p" id="cP">0 present</span> <span class="pill a" id="cA">0 absent</span></div><button class="link" id="allP">Mark all present</button></div>
+   <p class="lbl" style="margin:10px 0">Tap a student to mark absent. Tap again to undo.</p>
+   <div class="list" id="list"></div>
+  </div>
+ </section>
+
+ <section id="pDone" class="hide">
+  <div class="card"><h2 style="margin:0 0 4px;font-size:20px">Absent students</h2><p class="lbl" id="doneSub"></p><div id="abList"></div></div>
+ </section>
+
+ <section id="pRep" class="hide">
+  <div class="card"><p class="lbl">Class</p><div class="chips" id="rcls"></div></div>
+  <div class="card"><div id="rep"><p class="lbl">Choose a class to see the report.</p></div></div>
+ </section>
+</main>
+<div class="bar" id="bar"><div class="in"><button class="btn" id="save">Save attendance</button></div></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,cls='',per='',absent=new Set(),last=null,rcls='';
+const PERIODS=['1','2','3','4','5','6','7'];
+const key=s=>s.reg||s.name;
+function msg(t,k){$('msg').innerHTML=t?`<div class="msg ${k||'info'}">${esc(t)}</div>`:'';}
+function niceDate(d){const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function subject(){return $('subj').value==='__other'?$('subjOther').value.trim():$('subj').value}
+function chips(el,items,cur,fn){el.innerHTML=items.map(x=>`<button type="button" aria-pressed="${x===cur}" data-v="${esc(x)}">${esc(x)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
+function students(){return D.students.filter(s=>s.cls===cls)}
+function drawSubjects(){const l=D.subjects.filter(s=>s.cls===cls);
+ $('subj').innerHTML='<option value="">Choose subject</option>'+l.map(s=>`<option value="${esc(s.subject)}">${esc(s.subject)}${s.teacher?' – '+esc(s.teacher):''}</option>`).join('')+'<option value="__other">Other (type it)</option>';
+ $('subjOther').classList.add('hide')}
+function drawList(){const l=students();
+ $('list').innerHTML=l.length?l.map(s=>{const a=absent.has(key(s));return `<button type="button" class="st ${a?'ab':''}" data-k="${esc(key(s))}"><span class="no">${esc(s.roll)}</span><span class="nm">${esc(s.name)}<small>${esc(s.reg)}</small></span><span class="tag">${a?'A':'P'}</span></button>`}).join(''):'<p class="lbl">No students listed for this class yet. Add them in the Students sheet.</p>';
+ $('cP').textContent=(l.length-absent.size)+' present';$('cA').textContent=absent.size+' absent'}
+function setCls(v){cls=v;absent.clear();chips($('cls'),D.classes,cls,setCls);drawSubjects();drawList();loadExisting()}
+function setPer(v){per=v;chips($('per'),PERIODS,per,setPer);loadExisting()}
+function loadExisting(){const s=subject();if(!cls||!s||!per||!$('date').value)return;
+ google.script.run.withSuccessHandler(r=>{if(r.saved){absent=new Set(r.absent);drawList();msg('This period was already saved. You can correct it and save again.','info')}}).getSession($('date').value,cls,s,per)}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const k=b.dataset.k;absent.has(k)?absent.delete(k):absent.add(k);drawList()});
+$('allP').onclick=()=>{absent.clear();drawList()};
+$('subj').onchange=()=>{$('subjOther').classList.toggle('hide',$('subj').value!=='__other');loadExisting()};
+$('subjOther').onchange=loadExisting;$('date').onchange=loadExisting;
+
+function phone(p){let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d.length>=11?d:''}
+function text(s){return D.message.replace(/{name}/g,s.name).replace(/{reg}/g,s.reg||'').replace(/{class}/g,last.cls).replace(/{subject}/g,last.subject).replace(/{period}/g,last.per).replace(/{date}/g,niceDate(last.date)).replace(/{teacher}/g,last.teacher)}
+function drawDone(){const ab=D.students.filter(s=>s.cls===last.cls&&last.absent.includes(key(s)));
+ $('doneSub').textContent=`${last.cls} · ${last.subject} · Period ${last.per} · ${niceDate(last.date)}`;
+ $('abList').innerHTML=ab.length?ab.map(s=>{const ph=phone(s.phone),t=encodeURIComponent(text(s));
+  return `<div class="ab-row"><span class="nm">${esc(s.roll)}. ${esc(s.name)}</span>${ph?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${t}">WhatsApp parent</a><a class="sms" href="sms:+${ph}?&body=${t}">SMS</a>`:`<span class="wa off">No parent number</span>`}</div>`}).join(''):'<p class="lbl">Everyone was present.</p>'}
+$('save').onclick=()=>{
+ if(!$('pDone').classList.contains('hide')){show('mark');return}
+ const s=subject();if(!cls||!s||!per||!$('date').value){msg('Choose the class, subject, period and date first.','err');return}
+ const b=$('save');b.disabled=true;b.innerHTML='<span class="spin"></span> Saving…';
+ const p={date:$('date').value,cls:cls,subject:s,period:per,absent:[...absent]};
+ google.script.run.withSuccessHandler(r=>{b.disabled=false;
+  last={date:p.date,cls:p.cls,subject:p.subject,per:p.period,absent:p.absent,teacher:r.teacher};
+  msg(`Saved: ${r.saved-r.absentCount} present, ${r.absentCount} absent.`,'ok');drawDone();show('done')})
+ .withFailureHandler(e=>{b.disabled=false;b.textContent='Save attendance';msg('Could not save: '+(e&&e.message||e),'err')}).saveAttendance(p)};
+
+function show(v){$('pMark').classList.toggle('hide',v!=='mark');$('pDone').classList.toggle('hide',v!=='done');$('pRep').classList.toggle('hide',v!=='rep');
+ $('bar').classList.toggle('hide',v==='rep');$('save').textContent=v==='done'?'Mark another period':'Save attendance';
+ $('tMark').setAttribute('aria-pressed',v!=='rep');$('tRep').setAttribute('aria-pressed',v==='rep');
+ if(v==='mark'){absent.clear();drawList();msg('')}}
+$('tMark').onclick=()=>show('mark');$('tRep').onclick=()=>{show('rep');msg('')};
+
+function setR(v){rcls=v;chips($('rcls'),D.classes,rcls,setR);$('rep').innerHTML='<p class="lbl">Loading…</p>';
+ google.script.run.withSuccessHandler(drawRep).withFailureHandler(e=>$('rep').innerHTML='<p class="lbl">Could not load the report.</p>').getReport(v)}
+let showLow=false;
+function drawRep(r){const st=r.students.filter(s=>!showLow||(s.pct!=null&&s.pct<r.min));
+ const low=r.students.filter(s=>s.pct!=null&&s.pct<r.min).length;
+ $('rep').innerHTML=`<div class="stat"><div><b>${esc(r.cls)}</b> · ${r.subjects.length} subjects · <span class="pill a">${low} below ${r.min}%</span></div><button class="link" id="lowBtn">${showLow?'Show all':'Show only below '+r.min+'%'}</button></div>
+ <div class="scroll" style="margin-top:10px"><table><thead><tr><th>#</th><th>Name</th><th>Overall</th>${r.subjects.map(s=>`<th>${esc(s)}<br>${r.classesHeld[s]} cl.</th>`).join('')}</tr></thead><tbody>
+ ${st.map(s=>`<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td class="${s.pct!=null&&s.pct<r.min?'low':''}">${s.pct==null?'–':s.pct+'%'}</td>${r.subjects.map(x=>{const v=s.sub[x];return `<td class="${v!=null&&v<r.min?'low':''}">${v==null?'–':v+'%'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+ $('lowBtn').onclick=()=>{showLow=!showLow;drawRep(r)}}
+
+google.script.run.withSuccessHandler(d=>{D=d;$('who').textContent=(d.teacher?d.teacher+' · ':'')+'Department of Mechanical Engineering';
+ $('date').value=d.today;chips($('per'),PERIODS,per,setPer);chips($('rcls'),d.classes,rcls,setR);
+ const first=d.classes.find(c=>d.students.some(s=>s.cls===c))||d.classes[0];setCls(first)})
+ .withFailureHandler(e=>msg('Could not load: '+(e&&e.message||e),'err')).getInit();
+})();
+</script>
+</body>
+</html>
