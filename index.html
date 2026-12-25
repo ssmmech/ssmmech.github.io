@@ -296,6 +296,7 @@ nav a:hover{background:var(--sky)}
 .fac .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--deep)}
 .fac article.h .av{background:var(--acc)}
 .fac h3{font-size:17px;margin:0 0 2px}.fac p{margin:0;color:var(--mute);font-size:14px}
+.fac .av{position:relative;overflow:hidden}.fac .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 </style>
 <section id="faculty" class="band">
  <div class="in">
@@ -514,6 +515,7 @@ const revNotes={"26":$('revnote').innerHTML,"21":"Revision 2021 topics are a bro
 document.querySelectorAll('.revtabs button').forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.rev;document.querySelectorAll('.revtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('sems26').hidden=r!=='26';$('sems').hidden=r!=='21';$('revnote').innerHTML=revNotes[r]}));
 $('areas').innerHTML=["Manufacturing","Thermal engineering","Fluid mechanics","Machine design","CAD and CAM","Automobile","Refrigeration and AC","Industrial management","Renewable energy"].map(a=>`<span>${a}</span>`).join('');
 
+const PH={"Subair P.": "https://ssmpoly.ac.in/source/Files/mechanical/Subair%20P.jpg", "Firoze Mohammed K": "https://ssmpoly.ac.in/source/Files/mechanical/05.jpg", "Maroof N. E.": "https://ssmpoly.ac.in/source/Files/mechanical/55.jpg", "Hashim A. S.": "https://ssmpoly.ac.in/source/Files/mechanical/09.jpg", "Irfan Ahammed": "https://ssmpoly.ac.in/source/Files/mechanical/Irfan%20Ahmed.jpg", "Aju Ajmal K": "https://ssmpoly.ac.in/source/Files/mechanical/AJU_AJMAL.jpeg", "Mohamed Shafi K. K.": "https://ssmpoly.ac.in/source/Files/mechanical/shafi%20mech.JPG", "Shameer T. A.": "https://ssmpoly.ac.in/source/Files/mechanical/16.jpg", "Mohamed Noushad K.": "https://ssmpoly.ac.in/source/Files/mechanical/Noushad_mech.jpg", "Khadhar K. A.": "https://ssmpoly.ac.in/source/Files/mechanical/Kader_mech.jpeg", "Anees V.": "https://ssmpoly.ac.in/source/Files/mechanical/aneesh%20mech.JPG", "Mohamedali Shihab K.": "https://ssmpoly.ac.in/source/Files/mechanical/shihab%20mech.JPG", "Abdul Rasheed Ali V. P.": "https://ssmpoly.ac.in/source/Files/mechanical/08.jpg", "Nizar P. E.": "https://ssmpoly.ac.in/source/Files/mechanical/35.jpg", "Mohamed Rafeeq C.": "https://ssmpoly.ac.in/source/Files/mechanical/rafik.JPG", "Shanavas T. I.": "https://ssmpoly.ac.in/source/Files/mechanical/11.jpg", "Jamsheed M. T.": "https://ssmpoly.ac.in/source/Files/mechanical/JAMSHEED_MT.jpeg", "Mudheer V. P.": "https://ssmpoly.ac.in/source/Files/mechanical/36.jpg", "Sharafudheen C. P.": "https://ssmpoly.ac.in/source/Files/mechanical/41.jpg", "Naveed Anjum K.": "https://ssmpoly.ac.in/source/Files/mechanical/NAVEED%20ANJUM%20-%20naveed%20anjum.jpg", "Munawar P. M.": "https://ssmpoly.ac.in/source/Files/mechanical/IMG_3640%20-%20Munawar%20Pm.JPG", "Riyas C. S.": "https://ssmpoly.ac.in/source/Files/mechanical/Riyas.jpeg"};
 const fac=[
  ["Subair P.","Head of the Department","M.Tech, Manufacturing Engineering","Faculty",1],
  ["Firoze Mohammed K","Lecturer","Industrial training coordinator","Faculty"],
@@ -540,7 +542,7 @@ const fac=[
  ["Sidillal K. C.","Tradesman","","Tradesmen"]];
 const GR=["Faculty","Demonstrators","Workshop instructors","Trade instructors","Tradesmen"];
 const ini=n=>n.replace(/\./g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const card=f=>`<article class="${f[4]?'h':''}"><div class="av" aria-hidden="true">${esc(ini(f[0]))}</div><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}${f[2]?' · '+esc(f[2]):''}</p></div></article>`;
+const card=f=>`<article class="${f[4]?'h':''}"><div class="av" aria-hidden="true">${PH[f[0]]?`<img src="${PH[f[0]]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(ini(f[0]))}</div><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}${f[2]?' · '+esc(f[2]):''}</p></div></article>`;
 const drawF=q=>{q=q.trim().toLowerCase();const r=fac.filter(f=>!q||f.slice(0,4).join(' ').toLowerCase().includes(q));
  $('fac').innerHTML=r.length?GR.map(g=>{const m=r.filter(f=>f[3]===g);return m.length?`<h3 class="fg">${g} <span>${m.length}</span></h3><div class="fgrid">${m.map(card).join('')}</div>`:''}).join(''):'<p>No one matches that search.</p>'};
 $('fq').addEventListener('input',e=>drawF(e.target.value));drawF('');
