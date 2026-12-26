@@ -244,40 +244,22 @@ nav a:hover{background:var(--sky)}
 <style>
 #programme{background:var(--deep);color:#fff}
 #programme .lead{color:#c9dceb}
-.sems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:30px}
-.sem{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;position:relative}
-.sem b{display:block;font-size:30px;color:var(--acc);line-height:1}
-.sem h3{font-size:16px;margin:.5em 0 .3em}.sem p{font-size:14px;color:#c9dceb;margin:0}
+.syl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:26px}
+.syl a{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;color:var(--deep2);border-radius:18px;padding:22px 24px;text-decoration:none}
+.syl a:hover{background:#e3f3fb}.syl b{display:block;font-size:21px;line-height:1.25}.syl small{font-size:14.5px;color:#4a6275}.syl i{font-style:normal;font-size:26px;color:var(--acc)}
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.sems[hidden],.sems26[hidden]{display:none}
-.revtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.revtabs button{min-height:48px;padding:6px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:left;line-height:1.2}
-.revtabs button small{display:block;font-weight:500;font-size:12.5px;color:#a9c3d6}
-.revtabs button[aria-pressed=true]{background:#fff;color:var(--deep2);border-color:#fff}.revtabs button[aria-pressed=true] small{color:var(--mute)}
-.sems26{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.s26{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
-.s26 .s26h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.s26 .s26h b{font-size:28px;color:var(--acc);line-height:1}.s26 .s26h span{font-size:13px;color:#a9c3d6}
-.s26 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.s26 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;color:#e3eef6;line-height:1.35}
-.s26 li code{font:600 12.5px/1.5 ui-monospace,monospace;color:#9fd4f5}
-.s26 .el{color:#c9dceb}.s26 .el em{font-style:normal;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:6px;padding:0 5px;margin-right:4px}
-.s26 h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:#a9c3d6;margin:14px 0 6px}
-@media(max-width:980px){.sems26{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.sems26{grid-template-columns:minmax(0,1fr)}}
 .areas span{background:#fff;color:var(--deep2);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
-@media(max-width:980px){.sems{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.sems{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="programme" class="band">
  <div class="in">
   <p class="kick">The programme</p><h2>Diploma in Mechanical Engineering</h2>
   <p class="lead">A six-semester programme under the SBTE Kerala curriculum. Students admitted from 2026 follow Revision 2026; senior batches continue on Revision 2021.</p>
-  <div class="revtabs" role="group" aria-label="Choose curriculum revision">
-   <button type="button" data-rev="26" aria-pressed="true">Revision 2026 <small>2026 admission onwards</small></button>
-   <button type="button" data-rev="21" aria-pressed="false">Revision 2021 <small>senior batches</small></button>
+  <div class="syl">
+   <a href="https://www.sitttrkerala.ac.in/index.php?r=site%2Fdiploma-syllabus&amp;scheme=REV2026" target="_blank" rel="noopener"><span><b>Revision 2026 syllabus</b><small>2026 admission onwards</small></span><i aria-hidden="true">↗</i></a>
+   <a href="https://www.sitttrkerala.ac.in/index.php?r=site%2Fdiploma-syllabus&amp;scheme=REV2021" target="_blank" rel="noopener"><span><b>Revision 2021 syllabus</b><small>Senior batches</small></span><i aria-hidden="true">↗</i></a>
   </div>
-  <div class="sems26" id="sems26"></div>
-  <div class="sems" id="sems" hidden></div>
+  <p class="note" style="color:#a9c3d6;margin-top:14px">The links open the SITTTR Kerala website. Choose "Mechanical Engineering" from the list there to see every semester's subjects.</p>
   <div class="areas" id="areas"></div>
-  <p class="note" id="revnote" style="color:#a9c3d6;margin-top:14px">Revision 2026 subjects as published by SITTTR Kerala. E = elective, choose one. Full syllabus: <a href="https://sitttrkerala.ac.in/index.php?r=site%2Fdiploma-syllabus&amp;scheme=REV2026" target="_blank" rel="noopener" style="color:#fff">sitttrkerala.ac.in</a>.</p>
  </div>
 </section>
 
@@ -457,8 +439,6 @@ nav a{border-radius:999px}nav a:hover{background:var(--sky);color:var(--brand)}
 .po.s{background:linear-gradient(150deg,#0a5a8c,#052f4d)}.po.t{background:linear-gradient(150deg,#ff6a3d,#d9381a)}.po.a{background:linear-gradient(150deg,#13a4dc,#0a6e9c)}
 /* programme */
 #programme{background:radial-gradient(800px 400px at 90% 0%,#13a4dc40,transparent 70%),linear-gradient(160deg,#063b61,#042a45)}
-.sem{border-radius:20px;background:rgba(255,255,255,.06);transition:background .2s,transform .2s}.sem:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
-.sem b{font-size:40px;font-stretch:118%;background:linear-gradient(90deg,#4cc3f2,#ff8a66);-webkit-background-clip:text;background-clip:text;color:transparent}
 .areas span{background:rgba(255,255,255,.95)}
 /* faculty */
 .fac .av{background:linear-gradient(145deg,#0f8fc7,#0a5a8c)}.fac article.h .av{background:linear-gradient(145deg,#ff7a52,#e4421f)}
@@ -483,7 +463,7 @@ nav a{border-radius:999px}nav a:hover{background:var(--sky);color:var(--brand)}
 footer{background:#031e31}
 .lis{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}.lis .btn{gap:10px}.lisbar{flex:1 1 120px;height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}.lisbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc3f2,#ff8a66)}.listime{font-size:14px;color:#cfe3f1;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.brand small{display:none}.bar{gap:8px}.lg{padding:0 14px}}
-@media (prefers-reduced-motion:reduce){.btn:hover,.fac article:hover,.labs div:hover,.tl li:hover,.sem:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.btn:hover,.fac article:hover,.labs div:hover,.tl li:hover{transform:none}}
 </style>
 <script>
 {
@@ -493,20 +473,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const news=["37th Annual State Faculty Convention of ISTE Kerala Section hosted on 19 December 2026","Alumni Connect sessions under the Need Based Diploma Programme, December 2026","S6 students allotted to Indus Motors service workshops across Kerala","Mentor allotment completed for the 2026-29 batch","Residential exam camp for S3 and S5 students held 21 to 27 October 2025"];
 const t=news.map(n=>`<span>${esc(n)}</span>`).join('');$('tick').innerHTML=t+t;
 
-const sems=[["1","Foundations","Engineering maths, physics, chemistry, English and workshop practice"],["2","Drawing and basics","Engineering graphics, mechanics and basic workshop technology"],["3","Core subjects","Strength of materials, thermodynamics, manufacturing processes"],["4","Machines","Fluid mechanics, machine tools, CAD and metrology"],["5","Specialisation","Machine design, automobile, refrigeration, industrial training"],["6","Industry ready","Internship, project, industrial management and electives"]];
-$('sems').innerHTML=sems.map(s=>`<div class="sem"><b>S${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-const r26=[
- ["1","First semester",[["1001","English for Technical Communication"],["1002","Fundamentals of Engineering Mathematics"],["2002A","Applied Physics for Mechanical, Structural and Industrial Applications"],["2003A","Chemistry for Engineering Practices"],["1003","Engineering Graphics"],["1021","Basic Mechanical Engineering"],["1008","Foundational IT Skills"],["2009A","General Engineering Workshop"],["1009","Health and Physical Education"]],"Physics or Chemistry is taken in S1, the other in S2."],
- ["2","Second semester",[["2001A","Mathematics for Industrial Engineering"],["2002A","Applied Physics for Mechanical, Structural and Industrial Applications"],["2003A","Chemistry for Engineering Practices"],["2021","Engineering Materials and Measurements"],["2022","Engineering Mechanics and Design Thinking"],["2005","Environmental Sustainability and Ethics"],["2028","Materials and Measurements Laboratory"],["2029","Engineering Mechanics Lab"],["2009A","General Engineering Workshop"],["3009","Digital 101 (skill enhancement, 3 weeks)"]]],
- ["3","Third semester",[["3021","Thermal Engineering"],["3022","Fluid Mechanics and Hydraulic Machines"],["3023","Fundamentals of Electrical Engineering"],["3024","Material Science and Manufacturing Technology"],["3001","Essence of Indian Constitution"],["3028","CADD Lab"],["4027","Mechanical Workshop"],["3029","Fluid Mechanics and Hydraulic Machines Lab"]]],
- ["4","Fourth semester",[["4021","Strength of Materials"],["4022","Machine Tools"],["4023","Industrial Engineering"],["4001","Entrepreneurship and Startup"],["4002","Career Readiness and Communication"],["4026","Material Testing and Metallography Lab"],["4027","Mechanical Workshop"],["4028","Thermal Engineering Lab"],["4009A","Minor Project"],["4029","Computer Aided Machine Drawing"]]],
- ["5","Fifth semester",[["5021","Industrial Management and Safety"],["5022","Design of Machine Elements"],["5023","Automobile Engineering"],["5024","E: Non-destructive Testing / Power Plant Engineering / Composite Materials / Advanced Production Process"],["5028","Machine Shop Practice"],["5029","E: Design and Analysis Lab / NDT Lab"],["5008","Seminar"],["5009","Major Project, Phase I"]]],
- ["6","Sixth semester",[["6021","Refrigeration and Air Conditioning"],["6022","Mechatronics and Automation"],["6023","E: Logistics and Supply Chain Management / Additive Manufacturing / Electric Vehicles / Computer Integrated Manufacturing"],["6024","Open elective: Computer Aided Design and Manufacturing / Product Design and Development / Production Technology / Renewable Energy Technologies"],["6028","Mechatronics and Automation Lab"],["6029","E: Advanced Manufacturing Lab / Electric Vehicles Lab"],["6009","Major Project, Phase II"]],"Internship pathway: 6021 and 6022 as theory, with a 4 to 6 month internship (6007) in place of the other courses."]
-];
-const sub=c=>{const e=c[1].match(/^(E|Open elective): (.*)$/);return e?`<li class="el"><code>${c[0]}</code><span><em>${e[1]=='E'?'Elective':'Open elective'}</em>${esc(e[2])}</span></li>`:`<li><code>${c[0]}</code><span>${esc(c[1])}</span></li>`};
-$('sems26').innerHTML=r26.map(s=>`<article class="s26"><div class="s26h"><b>S${s[0]}</b><span>${s[1]}</span></div><ul>${s[2].map(sub).join('')}</ul>${s[3]?`<p style="font-size:13px;color:#a9c3d6;margin:12px 0 0">${esc(s[3])}</p>`:''}</article>`).join('');
-const revNotes={"26":$('revnote').innerHTML,"21":"Revision 2021 topics are a broad outline of the semester subjects."};
-document.querySelectorAll('.revtabs button').forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.rev;document.querySelectorAll('.revtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('sems26').hidden=r!=='26';$('sems').hidden=r!=='21';$('revnote').innerHTML=revNotes[r]}));
 $('areas').innerHTML=["Manufacturing","Thermal engineering","Fluid mechanics","Machine design","CAD and CAM","Automobile","Refrigeration and AC","Industrial management","Renewable energy"].map(a=>`<span>${a}</span>`).join('');
 
 const PH={"Subair Pattikkadan": "https://ssmpoly.ac.in/source/Files/mechanical/Subair%20P.jpg", "Firoze Mohammed K": "https://ssmpoly.ac.in/source/Files/mechanical/05.jpg", "Maroof N. E.": "https://ssmpoly.ac.in/source/Files/mechanical/55.jpg", "Hashim A. S.": "https://ssmpoly.ac.in/source/Files/mechanical/09.jpg", "Irfan Ahammed": "https://ssmpoly.ac.in/source/Files/mechanical/Irfan%20Ahmed.jpg", "Aju Ajmal K": "https://ssmpoly.ac.in/source/Files/mechanical/AJU_AJMAL.jpeg", "Mohamed Shafi K. K.": "https://ssmpoly.ac.in/source/Files/mechanical/shafi%20mech.JPG", "Shameer T. A.": "https://ssmpoly.ac.in/source/Files/mechanical/16.jpg", "Mohamed Noushad K.": "https://ssmpoly.ac.in/source/Files/mechanical/Noushad_mech.jpg", "Khadhar K. A.": "https://ssmpoly.ac.in/source/Files/mechanical/Kader_mech.jpeg", "Anees V.": "https://ssmpoly.ac.in/source/Files/mechanical/aneesh%20mech.JPG", "Mohamedali Shihab K.": "https://ssmpoly.ac.in/source/Files/mechanical/shihab%20mech.JPG", "Abdul Rasheed Ali V. P.": "https://ssmpoly.ac.in/source/Files/mechanical/08.jpg", "Nizar P. E.": "https://ssmpoly.ac.in/source/Files/mechanical/35.jpg", "Mohamed Rafeeq C.": "https://ssmpoly.ac.in/source/Files/mechanical/rafik.JPG", "Shanavas T. I.": "https://ssmpoly.ac.in/source/Files/mechanical/11.jpg", "Jamsheed M. T.": "https://ssmpoly.ac.in/source/Files/mechanical/JAMSHEED_MT.jpeg", "Mudheer V. P.": "https://ssmpoly.ac.in/source/Files/mechanical/36.jpg", "Sharafudheen C. P.": "https://ssmpoly.ac.in/source/Files/mechanical/41.jpg", "Naveed Anjum K.": "https://ssmpoly.ac.in/source/Files/mechanical/NAVEED%20ANJUM%20-%20naveed%20anjum.jpg", "Munawar P. M.": "https://ssmpoly.ac.in/source/Files/mechanical/IMG_3640%20-%20Munawar%20Pm.JPG", "Riyas C. S.": "https://ssmpoly.ac.in/source/Files/mechanical/Riyas.jpeg"};
