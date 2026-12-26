@@ -272,14 +272,21 @@ nav a:hover{background:var(--sky)}
 .fac .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--deep)}
 .fac article.h .av{background:var(--acc)}
 .fac h3{font-size:17px;margin:0 0 2px}.fac p{margin:0;color:var(--mute);font-size:14px}
+.fac article{cursor:pointer}.pb{all:unset;cursor:pointer}.pb:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}.fac article:hover .pb{color:var(--brand)}
+#pdlg{width:min(620px,calc(100vw - 32px));max-height:86vh;overflow:auto;padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}#pdlg::backdrop{background:rgba(4,20,33,.65)}
+#pbody{padding:26px}#pclose{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.ph{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.ph>div:last-child{flex:1 1 220px}.pp{position:relative;flex:none;width:120px;height:140px;border-radius:18px;overflow:hidden;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(145deg,#0f8fc7,#0a5a8c)}.pp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph h3{font-size:24px;margin:0 0 4px}.ph p{margin:0;font-weight:600}.ph a{color:var(--brand);overflow-wrap:anywhere}#pdlg .pm{color:var(--mute);font-weight:400;font-size:15px}
+#pbody h4{margin:20px 0 6px;font-size:15px;color:var(--brand)}#pbody ul{margin:0;padding-left:20px}#pbody li{margin:3px 0;font-size:16px;line-height:1.45}
 .fac .av{position:relative;overflow:hidden}.fac .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 </style>
 <section id="faculty" class="band">
  <div class="in">
-  <div class="ftop"><div><p class="kick">Our people</p><h2>Faculty and staff</h2><p class="lead" style="margin:0">6 faculty members and 17 technical staff. Faculty and demonstrators also mentor each batch, about ten students per mentor.</p></div>
+  <div class="ftop"><div><p class="kick">Our people</p><h2>Faculty and staff</h2><p class="lead" style="margin:0">6 faculty members and 17 technical staff. Faculty and demonstrators also mentor each batch, about ten students per mentor. Tap a photo to see the profile.</p></div>
    <input id="fq" class="search" type="search" placeholder="Search by name or role" aria-label="Search faculty"></div>
   <div class="fac" id="fac"></div>
  </div>
+ <dialog id="pdlg" aria-labelledby="pname"><button type="button" id="pclose" aria-label="Close profile">×</button><div id="pbody"></div></dialog>
 </section>
 
 <style>
@@ -502,10 +509,25 @@ const fac=[
  ["Sidillal K. C.","Tradesman","","Tradesmen"]];
 const GR=["Faculty","Demonstrators","Workshop instructors","Trade instructors","Tradesmen"];
 const ini=n=>n.replace(/\./g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const card=f=>`<article class="${f[4]?'h':''}"><div class="av" aria-hidden="true">${PH[f[0]]?`<img src="${PH[f[0]]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(ini(f[0]))}</div><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}${f[2]?' · '+esc(f[2]):''}</p></div></article>`;
+const card=f=>`<article class="${f[4]?'h':''}" data-n="${esc(f[0])}"><div class="av" aria-hidden="true">${PH[f[0]]?`<img src="${PH[f[0]]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(ini(f[0]))}</div><div><h3><button type="button" class="pb" aria-haspopup="dialog">${esc(f[0])}</button></h3><p>${esc(f[1])}${f[2]?' · '+esc(f[2]):''}</p></div></article>`;
 const drawF=q=>{q=q.trim().toLowerCase();const r=fac.filter(f=>!q||f.slice(0,4).join(' ').toLowerCase().includes(q));
  $('fac').innerHTML=r.length?GR.map(g=>{const m=r.filter(f=>f[3]===g);return m.length?`<h3 class="fg">${g} <span>${m.length}</span></h3><div class="fgrid">${m.map(card).join('')}</div>`:''}).join(''):'<p>No one matches that search.</p>'};
 $('fq').addEventListener('input',e=>drawF(e.target.value));drawF('');
+// Staff profiles: add "Heading":[lines] for a name and it appears in that person's pop-up.
+const PROF={
+"Subair Pattikkadan":{mail:"subair@ssmpoly.ac.in",s:{"At the college":["Joined in 1993","Head of the Department since 3 June 2024"],"Education":["Postgraduate degree in Manufacturing Engineering, VMKV Deemed to be University, Salem","B.Tech, Government Engineering College, Thrissur","Diploma in Mechanical Engineering, Government Polytechnic College, Perinthalmanna"],"Areas of expertise":["Manufacturing engineering","Fluid mechanics","Industrial management","Soft skills development"],"Awards":["ISTE Best Polytechnic College Teacher award, 2023"],"Professional bodies":["National Executive Council Member, Indian Society for Technical Education (ISTE)","Life member, ISTE","Member, Junior Chamber International","Member of ISTE national award selection committees"],"Publications and talks":["9 journal papers and 1 conference paper","6 invited expert talks","2 workshops organised"],"Training attended":["Programmes at NITTTR Chennai, Chandigarh, Kolkata and Kalamassery","Developing soft skills and personality, IIT Kanpur","OBE and NBA accreditation, NITTTR Chennai","Universal human values, AICTE"]}},
+"Hashim A. S.":{mail:"hashimas@ssmpoly.ac.in",s:{"At the college":["Joined in 2001"],"Education":["B.Tech in Mechanical Engineering, Government Engineering College, Thrissur","Diploma in Mechanical Engineering, Government Polytechnic College, Kozhikode"],"Responsibilities":["Nodal Officer, Innovation and Entrepreneurship Development Centre (IEDC), Kerala Startup Mission","AICTE-SAGY faculty in charge, village adoption project","Principal Investigator, One District One Idea project (K-DISC)","Nodal Officer, Campus Green Protocol, Suchitwa Mission","Institution Facilitator, Young Innovators Programme","Institution Knowledge Officer, ICT Academy of Kerala"],"Professional bodies":["Life member, ISTE","Resource person, Centre for Information and Guidance India (CIGI)"],"Papers and talks":["Two papers at the ISTE Kerala Section 30th annual convention","18 expert talks on soft skills, career guidance and entrepreneurship"]}},
+"Maroof N. E.":{s:{"At the college":["Joined in 1998"],"Education":["B.Tech in Mechanical Engineering, Government Engineering College, Thrissur","Diploma in Mechanical Engineering, SSM Polytechnic College, Tirur"],"Professional bodies":["Life member, ISTE"],"Training attended":["Technopreneurship","Life skills","Outcome-based education and NBA accreditation","Universal human values","Soft skills"]}},
+"Firoze Mohammed K":{s:{"At the college":["Joined in 2005"],"Education":["M.Tech, Manufacturing Engineering"]}},
+"Irfan Ahammed":{s:{"At the college":["Joined in 2023"],"Education":["M.Tech, Mechanical Engineering"]}},
+"Aju Ajmal K":{s:{"Education":["M.Tech, Mechanical Engineering"]}},
+"Mohamed Shafi K. K.":{s:{"Education":["M.Tech"]}},
+"Khadhar K. A.":{s:{"Awards":["NSS State Award for Best Program Officer (2023)"]}}};
+const pd=$('pdlg');
+$('fac').addEventListener('click',e=>{const a=e.target.closest('article');if(!a)return;const f=fac.find(x=>x[0]===a.dataset.n);if(!f)return;const p=PROF[f[0]]||{s:{}},k=Object.keys(p.s);
+ $('pbody').innerHTML=`<div class="ph"><div class="pp" aria-hidden="true">${PH[f[0]]?`<img src="${PH[f[0]]}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(ini(f[0]))}</div><div><h3 id="pname">${esc(f[0])}</h3><p>${esc(f[1])}</p><p class="pm">Department of Mechanical Engineering</p>${p.mail?`<a href="mailto:${p.mail}">${p.mail}</a>`:''}</div></div>`+(k.length?k.map(h=>`<h4>${esc(h)}</h4><ul>${p.s[h].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):'<p class="pm" style="margin-top:18px">More details will be added soon.</p>');
+ pd.showModal();pd.scrollTop=0});
+$('pclose').addEventListener('click',()=>pd.close());pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
 
 const acts=[["2025-06-03","Interview skills workshop","Mrs. Laya, Vijnana Keralam, for S5 students","Career"],["2025-06-04","eV vehicle workshop (2 days)","Noufel Nalakath, for S5 students","Technical"],["2025-06-11","Level Up personality training","Mr. Jamsheer Tanalur","Career"],["2025-06-21","One-day industrial training","S5 students at CFSC Manjeri and Keltron, Kuttippuram","Industry"],["2025-07-05","Scope of the oil and gas sector","Mr. Mohammed Koya Thangal","Career"],["2025-07-29","S1 induction talk","Alumnus Mr. Adnan Mandris","Alumni"],["2025-08-01","S1 induction talk","Alumnus Mr. Joyson","Alumni"],["2025-08-19","Introductory technical seminar","Dr. Fahid K.V., for S3 and S5","Technical"],["2025-09-17","Towards Excellence series","Alumnus Mr. Muhammed Rafi","Alumni"],["2025-09-22","Towards Excellence series","Alumnus Mr. Anoop","Alumni"],["2025-09-29","Towards Excellence series","Alumnus Mr. Subramanian","Alumni"],["2025-10-03","HVAC opportunities webinar","Alumnus Mr. Anas CM, HVAC consultant, UAE","Industry"],["2025-10-10","QA and QC opportunities","Webinar on quality careers","Industry"],["2025-10-21","Residential exam camp","S3 and S5 students, all faculty, 21 to 27 October","Technical"],["2026-01-05","BIM and MEP systems training","Experts from CADD Centre, Tirur, for S4","Technical"],["2026-01-05","Habits that Build Engineers","Alumni coach Jamsheer Thanalur","Alumni"],["2026-01-06","Revit MEP, AutoCAD and Inventor","Er. Ummu Habeeba and Er. Sreehari","Technical"],["2026-01-06","Professional development session","Mr. Manu Antony","Career"],["2026-01-12","Industrial training at Indus Motors","10 days for S6 students, 12 to 21 January","Industry"]];
 const cats=["All","Technical","Industry","Career","Alumni"];let cur="All";
