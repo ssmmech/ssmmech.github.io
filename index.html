@@ -243,21 +243,37 @@ nav a:hover{background:var(--sky)}
 
 <style>
 #management{background:var(--sky)}
-.gb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.gb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
 .gb article{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .gb .gp{aspect-ratio:4/5;background:linear-gradient(145deg,#0f8fc7,#0a5a8c);display:grid;place-items:center;color:#fff;font-size:52px;font-weight:800;overflow:hidden}
 .gb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .gb .gt{padding:18px 20px 20px}.gb h3{font-size:19px;margin:0 0 4px}.gb p{margin:0;color:var(--mute);font-size:15px}.gb a{display:inline-block;margin-top:8px;color:var(--brand);font-weight:600}
-@media(max-width:760px){.gb{grid-template-columns:minmax(0,1fr)}.gb article{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.gb .gp{align-self:stretch;height:100%}.gb .gp{font-size:32px}}
+.gbp{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px}.gbp h3{margin:0 0 8px;font-size:21px}.gbp p{max-width:78ch;margin:0 0 14px}.gbp ul{margin:0 0 14px;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:6px 28px}.gbp a{color:var(--brand);font-weight:600}
+@media(max-width:1020px){.gb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gb{grid-template-columns:minmax(0,1fr)}.gb article{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.gb .gp{align-self:stretch;aspect-ratio:auto;width:120px;min-height:150px;position:relative}.gb .gp img{position:absolute;inset:0}.gb .gp{font-size:32px}}
 </style>
 <section id="management" class="band">
  <div class="in">
-  <p class="kick">Management</p><h2>Governing Body</h2>
+  <p class="kick">Management</p><h2>Governing Body and Principal</h2>
   <p class="lead">Seethi Sahib Memorial Polytechnic College was established in 1962 by the Kerala Muslim Educational Association (KMEA) and works under its guidance.</p>
   <div class="gb">
-   <article><div class="gp"><img src="img/events/gb-chairman.jpg" alt="Dr. Anvar Ameen Chelat" loading="lazy"></div><div class="gt"><h3>Dr. Anvar Ameen Chelat</h3><p>Chairman, Governing Body</p></div></article>
+   <article><div class="gp"><img src="img/events/gb-chairman.jpg" alt="Dr. Anvar Ameen Chelat" loading="lazy"></div><div class="gt"><h3>Dr. Anvar Ameen Chelat</h3><p>Chairman, Governing Body</p><a href="#chairman">Brief profile</a></div></article>
    <article><div class="gp"><img src="img/events/gb-secretary.jpg" alt="Mr. Riyaz Ahammed speaking at the podium" loading="lazy"></div><div class="gt"><h3>Mr. Riyaz Ahammed</h3><p>Secretary, Governing Body (KMEA)</p></div></article>
+   <article><div class="gp"><img src="img/events/principal.jpg" alt="Dr. P. I. Basheer speaking at the podium" loading="lazy"></div><div class="gt"><h3>Dr. P. I. Basheer</h3><p>Principal; Member Secretary, Governing Body</p></div></article>
    <article><div class="gp"><img src="img/events/gb-former-chairman.jpg" alt="Janab Kutty Ahammed Kutty" loading="lazy"></div><div class="gt"><h3>Late Janab Kutty Ahammed Kutty</h3><p>Former Chairman, Governing Body; former Minister for Local Self Government, Kerala</p><a href="moments.html">In remembrance</a></div></article>
+  </div>
+  <div class="gbp" id="chairman">
+   <h3>About the Chairman</h3>
+   <p>Dr. Anvar Ameen Chelat is an entrepreneur in the retail sector. He is Managing Director of the Dubai-based Regency Group, whose main business is the Grand Hypermarkets chain, and holds a doctorate in retail business management. He also takes an active part in sports administration and social work. As Chairman, he leads the Governing Body in guiding the college's policy, academic and development plans.</p>
+   <ul>
+    <li>Managing Director, Regency Group and Grand Hypermarkets</li>
+    <li>Vice President, Athletics Federation of India</li>
+    <li>President, Kerala State Athletics Association</li>
+    <li>Director, Aster DM Healthcare</li>
+    <li>Trustee, DM Education and Research Foundation</li>
+    <li>Founder and CEO, ZedEyeLabs</li>
+   </ul>
+   <a href="https://www.anvarameen.com/" target="_blank" rel="noopener">More on his website</a>
   </div>
  </div>
 </section>
